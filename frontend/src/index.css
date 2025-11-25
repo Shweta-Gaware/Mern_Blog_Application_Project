@@ -1,0 +1,69 @@
+
+
+.navbar {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Add slight shadow */
+  border-bottom: 2px solid #ddd; /* Optional border */
+}
+
+.navbar-nav .nav-link {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.navbar-nav .nav-link:hover {
+  background-color: #555; /* Highlight link on hover */
+  border-radius: 5px;
+}
+
+button {
+  border-radius: 5px;
+}
+
+/* styles/global.css OR index.css */
+@media (max-width: 1200px) { 
+  /* Large screens (Tablets, Small Laptops) */
+  .container {
+    width: 90%;
+  }
+}
+
+@media (max-width: 992px) { 
+  /* Medium screens (Tablets, Large Phones) */
+  .card {
+    max-width: 80%;
+    margin: auto;
+  }
+  .form-control {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) { 
+  /* Small screens (Mobile) */
+  .container {
+    width: 100%;
+    padding: 10px;
+  }
+  .card {
+    max-width: 90%;
+    padding: 20px;
+  }
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) { 
+  /* Extra Small screens */
+  h1 {
+    font-size: 20px;
+  }
+  .form-control {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .btn {
+    font-size: 14px;
+    padding: 10px;
+  }
+}

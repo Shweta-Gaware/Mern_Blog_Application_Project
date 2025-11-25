@@ -1,0 +1,100 @@
+/* Custom Navbar Styles */
+.navbar-custom {
+    background: linear-gradient(45deg, #007bff, #0056b3); /* Blue gradient background */
+    border-bottom: 2px solid #fff; /* White border at the bottom */
+    width: 100%;  /* Ensure navbar is full width */
+    height: 100px;
+    position: relative;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    color: #fff !important; /* White branding text */
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    padding-right: 20px; /* Space between nav links */
+    transition: color 0.3s ease; /* Smooth color transition on hover */
+}
+
+.navbar-nav .nav-link:hover {
+    color: #f8f9fa !important; /* Light color on hover */
+    background-color: #2229f5;
+}
+
+.navbar-nav .nav-item {
+    margin-right: 25px;
+}
+
+.nav-dropdown .dropdown-toggle::after {
+    display: none; /* Remove dropdown icon */
+}
+
+button {
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background-color: #0056b3;
+}
+
+button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.5); /* Green shadow on focus */
+}
+
+/* Badge for Notification */
+.badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.badge.bg-danger {
+    background-color: #ff6b6b !important; /* Red Badge */
+}
+
+.nav-link.position-relative {
+    padding-right: 2rem;
+}
+
+.btn-logout {
+    border-radius: 30px;
+    font-size: 1rem;
+    padding: 0.7rem 1.5rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    background-color: #dc3545 !important;
+}
+
+.btn-logout:hover {
+    background-color: #dc3545 ; /* Red background on hover */
+    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 4px 20px rgba(192, 143, 143, 0.3);
+}
+
+/* Responsive Navbar Fixes */
+@media (max-width: 992px) {
+  .navbar-custom {
+    height: auto;
+  }
+
+  .navbar-nav {
+    margin-top: 15px;
+  }
+
+  .nav-item {
+    margin-right: 15px;
+  }
+
+  .navbar-nav .nav-link {
+    font-size: 1rem;
+  }
+
+  .btn-logout {
+    margin-top: 10px;
+  }
+}

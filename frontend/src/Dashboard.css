@@ -1,0 +1,39 @@
+.dashboard-container {
+    display: flex;
+  }
+  .content-container {
+    margin-left: 250px;
+    padding: 2rem;
+  }
+  .blog-card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  .blog-card:hover {
+    transform: scale(1.03);
+  }
+  .blog-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+  .like-button.liked {
+    background-color: green;
+  }
+  .view-button, .edit-button {
+    background: none;
+    border: none;
+    color: black;
+    cursor: pointer;
+  }
+  .update-button {
+    width: 100%;
+  }
+  .comment-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+  }
+  

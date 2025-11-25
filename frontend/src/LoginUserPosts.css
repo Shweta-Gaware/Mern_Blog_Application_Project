@@ -1,0 +1,25 @@
+.custom-card {
+    transition: transform 0.2s ease-in-out;
+    border-radius: 12px;
+  }
+  
+  .custom-card:hover {
+    transform: scale(1.03);
+  }
+  
+  .card-image {
+    height: 200px;
+    object-fit: cover;
+  }
+  
+  .icon-button {
+    border: none;
+    background-color: transparent;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  
+  .icon-button:hover {
+    color: #007bff;
+  }
+  

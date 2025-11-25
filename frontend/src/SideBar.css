@@ -1,0 +1,206 @@
+/* Sidebar Container */
+.sidebar {
+    height: 100vh;
+    width: 250px;
+    background: linear-gradient(135deg, #1e3c72, #2a5298); /* Gradient Background */
+    color: #fff;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Make sure sidebar styles apply */
+.sidebar .sidebar-btn {
+  width: 90%;
+  text-align: left;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  color: white;
+  background: transparent;
+  border: none;
+  outline: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease-in-out;
+  border-radius: 6px;
+}
+  
+  /* Sidebar Brand this is heading of sidebar means dashboard name*/     
+  .sidebar .brand {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  
+  /* Sidebar Navigation */
+  .sidebar-nav {
+    width: 100%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+
+  .sidebar-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+  }
+  
+  /* Active Button */
+  .sidebar-btn.active {
+    background: #28a745;
+    font-weight: bold;
+    transform: scale(1.05);
+  }
+  
+  /* Icons */
+  .sidebar-btn svg {
+    font-size: 30px;
+  }
+  
+  /* Logout Button */
+  .logout-btn {
+    margin-top: auto;
+    background-color: rgba(255, 0, 0, 0.8) !important;
+  }
+  
+  .logout-btn:hover {
+    background-color: rgba(255, 0, 0, 1);
+  }
+  
+  .sidebar-container .btn {
+    background-color: #007bff !important;
+    color: white !important;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+
+
+/* === Profile Modal Styling === */
+.modal-content {
+  background: linear-gradient(135deg, #1e3c72, #2a5298); /* Gradient Background */
+  color: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease-in-out;
+}
+
+.modal-header {
+  border-bottom: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  color: white;
+}
+
+.modal-title {
+  font-size: 24px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  
+}
+
+.modal-body {
+  text-align: center;
+  padding: 20px;
+  color: white;
+}
+
+/* Profile Picture */
+.profile-img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid white;
+  margin-bottom: 15px;
+  box-shadow: 0px 4px 10px rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease-in-out;
+}
+
+.profile-img:hover {
+  transform: scale(1.1);
+}
+
+/* Input Fields */
+.modal-body input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 12px;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  outline: none;
+}
+
+.modal-body input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.modal-body input:focus {
+  border-color: #28a745;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Buttons */
+.modal-body .btn-success {
+  width: 100%;
+  background-color: #28a745;
+  border: none;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 8px;
+  transition: all 0.3s ease-in-out;
+}
+
+.modal-body .btn-success:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+  box-shadow: 0px 4px 15px rgba(40, 167, 69, 0.4);
+}
+
+/* Close Button */
+.modal-header .btn-close {
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.modal-header .btn-close:hover {
+  transform: rotate(90deg);
+}
+
+/* Smooth Animation */
+@keyframes fadeIn {
+  from {
+      opacity: 0;
+      transform: translateY(-10px);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+.modal-content {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+

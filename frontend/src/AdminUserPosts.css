@@ -1,0 +1,88 @@
+/* AdminUserPosts.css */
+
+/* Card Styles */
+.custom-card {
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #ffffff, #f8f9fa);
+  width: 100%;
+}
+
+.custom-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card-image {
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 5px solid #007bff;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.card-subtitle {
+  font-size: 1.1rem;
+  color: #6c757d;
+}
+
+.card-description {
+  font-size: 1.1rem;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.card-body {
+  padding: 2rem;
+  text-align: left;
+}
+
+.btn-custom {
+  background-color: #007bff;
+  border: none;
+  color: #fff;
+  font-weight: bold;
+  padding: 12px 20px;
+  transition: background-color 0.3s ease;
+  width: 100%;
+  border-radius: 5px;
+}
+
+.btn-custom:hover {
+  background-color: #0056b3;
+}
+
+.card-text {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+/* Responsive Grid */
+@media (max-width: 767px) {
+  .custom-card {
+    border-radius: 8px;
+  }
+}
+
+@media (max-width: 991px) {
+  .card-title {
+    font-size: 1.25rem;
+  }
+
+  .card-subtitle {
+    font-size: 1rem;
+  }
+
+  .card-description {
+    font-size: 1rem;
+    color: black;
+  }
+}
