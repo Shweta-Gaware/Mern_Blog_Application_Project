@@ -136,7 +136,6 @@ const Dashboard = () => {
                       <Card.Text>{content}</Card.Text>
 
                       <a
-                        href="#!"
                         onClick={() => setExpandedBlogs((prev) => ({
                           ...prev,
                           [_id]: !prev[_id],
@@ -174,14 +173,14 @@ const Dashboard = () => {
                       <Form className="mt-3">
                         <Form.Control
                           placeholder="Write a comment..."
-                          value={comment}
+                          value={comment[_id] || ""}
                           name="comment"
-                          onChange={handleOnChange}
+                          onChange={(e) => handleOnChange(e, _id)}
                         />
                         <Button
                           variant="primary"
                           className="mt-2 w-100"
-                          onClick={() =>handleOnComment(_id)}
+                          onClick={()=>handleOnComment(_id)}
                         >
                           Add Comment
                         </Button>

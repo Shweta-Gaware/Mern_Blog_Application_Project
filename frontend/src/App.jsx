@@ -21,7 +21,7 @@ function App() {
     <>
     <ToastContainer position="top-right" autoClose={3000} />
    <Routes>
-    <Route path="/userRegistration" element={<UserRegistration/>}/>
+    <Route path="/" element={<UserRegistration/>}/>
     <Route path="/userLogin" element={<UserLogin/>}/>
     <Route path='/dashboard' element={<Dashboard/>}/>
     <Route path='/ownPosts'  element={<LoginUserPosts/>}/> 

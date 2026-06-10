@@ -41,6 +41,10 @@ const LoginUserPosts = () => {
 
     const [expandedBlogs, setExpandedBlogs] = useState({}); 
 
+     const handleDeleteUI = (id) => {
+    setOwnPosts((prev) => prev.filter((blog) => blog._id !== id));
+  };
+
      useEffect(() => {
                 const tokenFromCookie = Cookies.get('token');
                 if (tokenFromCookie) {
@@ -54,7 +58,6 @@ const LoginUserPosts = () => {
                 }
               }, []);
 
-              useEffect(() => {
              const handleOnOwnPosts = async() =>{
 
                 const getOwnPosts = await axios.get("http://localhost:5000/api/blog/getOwnPosts", {
@@ -72,8 +75,12 @@ const LoginUserPosts = () => {
 
 
              }  
-             if (token) handleOnOwnPosts();
-            }, [token]);
+
+             useEffect(()=>{
+              if (token) {
+    handleOnOwnPosts();
+  }
+}, [token])
 
            
   return (
@@ -127,9 +134,9 @@ const LoginUserPosts = () => {
                           <Form.Group>
                             <Form.Control
                               placeholder="Write a comment..."
-                              value={comment}
+                              value={comment[_id]}
                               name="comment"
-                              onChange={handleOnChange}
+                              onChange={(e)=>handleOnChange(e, _id)}
                               className="comment-input"
                             />
                           </Form.Group>
@@ -159,7 +166,7 @@ const LoginUserPosts = () => {
                           <Button
                               variant="outline-danger"
                               className="btn-sm icon-button"
-                              onClick={() => {DeleteSpecificBlog(_id)}}
+                              onClick={() => {DeleteSpecificBlog(_id);  handleDeleteUI(_id);}}
                             >
                               <MdDeleteForever />
                             </Button>

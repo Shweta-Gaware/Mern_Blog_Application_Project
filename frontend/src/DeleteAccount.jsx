@@ -38,7 +38,7 @@ const DeleteAccount = ({children}) => {
                       }
                       
 
-                        const getResponse = await axios.delete(`http://localhost:5000/api/user/DeleteAccount/${userId}`,  {
+                        const getResponse = await axios.delete(`http://localhost:5000/api/user/DeleteAccount`,  {
                           withCredentials: true,
                           headers: { 
                             Authorization: `Bearer ${token}` },
@@ -46,8 +46,10 @@ const DeleteAccount = ({children}) => {
                       );
 
                       console.log("Account deleted successfully:", getResponse.data);
+
+                       Cookies.remove("token"); 
                      
-                      navigate("/userRegistration");
+                      navigate("/");
                 
 
                     }catch(error){

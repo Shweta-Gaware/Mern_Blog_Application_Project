@@ -44,7 +44,7 @@ const UserRegistration = () => {
 
        }catch(error){
 
-
+               console.log("Registration Error:", error.response?.data);
         // alert(" Please enter valid data")
         toast.error('Failed to register user!', {
                     position: 'top-right',
@@ -63,36 +63,39 @@ const UserRegistration = () => {
     <>
    
 {/* style={{ backgroundImage: "linear-gradient(to right, indigo,blue,indigo)" */}
-<div className="d-flex justify-content-center align-items-center vh-100 "  style={{ backgroundImage: "linear-gradient(360deg, white, blue)" , height: "100vh",position: "absolute",top: 0, left: 0, width: "100vw" }}>
+<div className="d-flex justify-content-center align-items-center vh-100 "  style={{ backgroundImage: "linear-gradient(135deg, #164e63, #0f172a, #164e63)" , height: "100vh",position: "absolute",top: 0, left: 0, width: "100vw" }}>
       <Container  className="text-center text-white">
      
-        <h1 className="mb-4" >USER REGISTRATION FORM</h1>
+        <h1 className="mb-2">Create Account</h1>
+<p className="text-light mb-4">
+  Register to access your blog dashboard
+</p>
         <Row className="justify-content-center">
         <Col lg={4} md={6} sm={12}>
-        <Card className="p-4 shadow-lg text-white" style={{ maxWidth: '500px', margin: 'auto', backgroundImage: "linear-gradient(250deg, blue,indigo, black)" }}>
+        <Card className="p-4 shadow-lg text-white" style={{ maxWidth: '500px', margin: 'auto', backgroundImage: "linear-gradient(135deg, #2e2a8c, #41406e)", borderRadius: "20px", }}>
           <Card.Body >
 
-            <h2 className="mb-4 " style={{ marginLeft:"120px" }}>Sign Up</h2>
+            <h2 className="mb-4 text-center">Sign Up</h2>
             <Form onSubmit={FormSubmit}>
 
-            <Form.Group className="mb-3" controlId="formBasicUsername">
-                <div className="d-flex align-items-center border-bottom border-secondary p-2 bg-white">
-                  <FaUser className="text-muted m-3 " />
+            <Form.Group className="mb-3" controlId="formBasicUsername ">
+                <div className="d-flex align-items-center  bg-white" style={{ borderRadius: "12px" , overflow: "hidden",  border: "1px solid #d1d5db"}}>
+                  <FaUser className="text-muted m-2 " />
                   <Form.Control type="text" placeholder="Enter your name" className="bg-transparent border-0 text-black" onChange={(e)=> {setUsername(e.target.value)}} />
                 </div>
               </Form.Group>
 
               <Form.Group className="mb-3" controlId="formBasicUsername">
-                <div className="d-flex align-items-center border-bottom border-secondary p-2 bg-white">
-                  <MdEmail className="text-muted m-3 " />
+                <div className="d-flex align-items-center bg-white" style={{ borderRadius: "12px", overflow: "hidden",  border: "1px solid #d1d5db"}}>
+                  <MdEmail className="text-muted m-2 " />
                   <Form.Control type="email" placeholder="Enter Email" className="bg-transparent border-0 text-black" onChange={(e)=>{setEmail(e.target.value)}} />
                 </div>
               </Form.Group>
 
               <Form.Group className="mb-3" controlId="formBasicPassword">
-                <div className="d-flex align-items-center border-bottom border-secondary p-2 bg-white">
-                  <FaLock className="text-muted m-3 " />
-                  <Form.Control type="password" placeholder=" Enter Password" className="bg-transparent border-0 text-block" onChange={(e)=>{setPassword(e.target.value)}} />
+                <div className="d-flex align-items-center bg-white" style={{ borderRadius: "12px" , overflow: "hidden",  border: "1px solid #d1d5db"}}>
+                  <FaLock className="text-muted m-2 " />
+                  <Form.Control type="password" placeholder=" Enter Password" className="bg-transparent border-0 text-black" onChange={(e)=>{setPassword(e.target.value)}} />
                 </div>
               </Form.Group>
 
@@ -104,14 +107,14 @@ const UserRegistration = () => {
 
               
 
-              <Button variant="info" className="w-100 text-white" type="submit" >
+              <Button variant="info" className="w-100 text-white" type="submit" style={{ background: "linear-gradient(135deg, #06b6d4, #3b82f6)",  borderRadius: "12px", fontWeight: "600"}} >
                REGISTER
               </Button>
             </Form>
             <br />
-            <p  style={{color:"white", marginLeft:"40px"}}>  
+            <p className="text-center text-white mt-3 mb-0"> 
              Already have an account?{' '}
-              <Link to={"/userLogin"} style={{color:"white"}}>Sign in </Link>
+              <Link to={"/userLogin"}  style={{ color: "#67e8f9", textDecoration: "none" }}>Sign in </Link>
             </p>
           </Card.Body>
         </Card>

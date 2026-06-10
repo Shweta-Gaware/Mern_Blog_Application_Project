@@ -109,7 +109,7 @@ const SideBar = () => {
           <BiSolidDashboard /> Dashboard
         </Button>
 
-        <Button className="sidebar-btn" onClick={() => {toast.success("Account deleted successfully"); handleOnDeleteAccount() , navigate('/userRegistration')}}>
+        <Button className="sidebar-btn" onClick={() => {toast.success("Account deleted successfully"); handleOnDeleteAccount() , navigate('/')}}>
           <TiUserDelete /> Delete Account
         </Button>
 
@@ -189,7 +189,7 @@ const SideBar = () => {
               <Form.Control as="textarea" rows={4} value={description} onChange={(e) => setDescription(e.target.value)} />
             </Form.Group>
 
-            <Button  onClick={async () => { await handleOnCreateBlog(); setTimeout(() => setCreateBlogModal(false), 1000); // Delay closing modal
+            <Button  onClick={async () => { await handleOnCreateBlog(); setTimeout(() => setCreateBlogModal(false)); window.location.reload()// Delay closing modal
   }}
   variant="primary"
   className="w-100">

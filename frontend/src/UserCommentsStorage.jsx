@@ -13,7 +13,7 @@ function UserCommentsStorage({ children }) {
         
         const [token, setToken] = useState('');
         const [userId, setUserId] = useState([])
-        const [comment, setComment] = useState('')   //
+        const [comment, setComment] = useState({})   //
       
         
         useEffect(() => {
@@ -28,11 +28,16 @@ function UserCommentsStorage({ children }) {
             }
          
         }, []);
+        
+ const handleOnChange = (e, blogId) => {
+  const { value } = e.target;
 
-        const handleOnChange = (e) => {
-          const { name, value } = e.target;
-          setComment(value); // Set the comment to the input value
-      };
+   setComment((prev) => ({
+    ...prev,
+    [blogId]: value,
+  }));
+};
+ 
       
 
 
@@ -51,12 +56,14 @@ function UserCommentsStorage({ children }) {
                                   return
                                }
       
-                               if(!comment){
-                                  console.log("comment not provided")
-                                  return
-                               }
+                              
+
+                             if (!comment[id]) {
+  console.log("comment not provided");
+  return;
+}
       
-                           const getCommentResponse = await axios.post(`http://localhost:5000/api/blog/blogComment/${id}`, {comment:comment}, {
+                           const getCommentResponse = await axios.post(`http://localhost:5000/api/blog/blogComment/${id}`, {comment:comment[id]}, {
                                withCredentials: true,
                                    headers:{
                                      "Authorization" :   `Bearer ${token}`,
@@ -74,8 +81,12 @@ function UserCommentsStorage({ children }) {
                                              theme: "colored",
                                            });
 
+                                           setComment((prev) => ({
+                                               ...prev,
+                                                  [id]: "",
+                                              }));
 
-                                   setComment('')
+
       
                                  
       

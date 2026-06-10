@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import axios from "axios"
-import{ useNavigate} from "react-router-dom"
+import{ useNavigate, Link} from "react-router-dom"
 import { toast } from 'react-toastify'; 
 import 'react-toastify/dist/ReactToastify.css';
 import { MdEmail } from "react-icons/md";
@@ -62,36 +62,44 @@ const navigate = useNavigate()
     <>
         <div>
 {/*  */}
-    <div className="d-flex justify-content-center align-items-center "  style={{ backgroundImage: "linear-gradient(360deg, white, blue)", height: "100vh",position: "absolute",top: 0, left: 0, width: "100vw" }}>
+    <div className="d-flex justify-content-center align-items-center "  style={{ backgroundImage: "linear-gradient(135deg, #164e63, #0f172a, #164e63)", height: "100vh",position: "absolute",top: 0, left: 0, width: "100vw" }}>
       <Container className="text-center text-white" >
-        <h1 className="mb-4">USER LOGIN FORM</h1>
+        <h1 className="mb-2">Welcome Back</h1>
+<p className="text-light mb-4">
+  Sign in to access your blog dashboard
+</p>
         <Row className="justify-content-center">
         <Col lg={4} md={6} sm={12}>
-        <Card className="p-4 shadow-lg text-white" style={{ maxWidth: '500px', margin: 'auto', backgroundImage: "linear-gradient(250deg, blue,indigo, black)" }}>
+        <Card className="p-4 shadow-lg text-white" style={{ maxWidth: '500px', margin: 'auto', backgroundImage: "linear-gradient(135deg, #2e2a8c, #41406e)",  borderRadius: "20px" }}>
           <Card.Body >
-            <h2 className="mb-4"  style={{ marginLeft:"110px" }}>Sign In</h2>
+            <h2 className="mb-4 text-center">Sign In</h2>
             <Form onSubmit={UserLoginForm}>
               <Form.Group className="mb-3" controlId="formBasicUsername">
-                <div className="d-flex align-items-center border-bottom border-secondary p-2 bg-white">
-                  <MdEmail className="text-muted m-3 " />
+                <div className="d-flex align-items-center bg-white"  style={{borderRadius: "12px", overflow: "hidden"  }}>
+                  <MdEmail className="text-muted m-2 " />
                   <Form.Control type="email" placeholder="Enter Email" className="bg-transparent border-0 text-black" onChange={(e)=>{setEmail(e.target.value)}} />
                 </div>
               </Form.Group>
 
               <Form.Group className="mb-3" controlId="formBasicPassword">
-                <div className="d-flex align-items-center border-bottom border-secondary p-2 bg-white">
-                  <FaLock className="text-muted m-3 " />
-                  <Form.Control type="password" placeholder=" Enter Password" className="bg-transparent border-0 text-block"  onChange={(e)=>{setPassword(e.target.value)}}  />
+                <div className="d-flex align-items-center bg-white"  style={{ borderRadius: "12px", overflow: "hidden"  }}>
+                  <FaLock className="text-muted m-2 " />
+                  <Form.Control type="password" placeholder=" Enter Password" className="bg-transparent border-0 text-black"  onChange={(e)=>{setPassword(e.target.value)}}  />
                 </div>
               </Form.Group>
 
-              <Button variant="info" className="w-100 text-white" type="submit">
+              <Button variant="info" className="w-100 text-white" type="submit" style={{ background: "linear-gradient(135deg, #06b6d4, #3b82f6)",  borderRadius: "12px", fontWeight: "600"}}>
                 LOGIN
               </Button>
             </Form>
-            <div className="mt-3 " style={{marginLeft:"100px", color:"white"}}>
-              <a style={{color:"white"}} onClick={()=>{navigate("/forgot-Password")}} >Forgot Password?</a>
-            </div>
+            <div className="mt-3 text-center">
+    
+                   <span style={{ color: "#cbd5e1", cursor: "pointer" }} onClick={() => navigate("/forgot-Password")}  >
+                 Forgot Password?
+                 </span></div>
+                 
+                 <div className="mt-2 text-center"> Don't have an account?{" "}
+                <Link to="/" style={{ color: "#67e8f9", textDecoration: "none" }} >   Sign Up </Link></div>
           </Card.Body>
         </Card>
         </Col>

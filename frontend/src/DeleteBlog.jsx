@@ -44,6 +44,7 @@ const DeleteBlog = ({children}) => {
                                         "Authorization": `Bearer ${token}`  // Ensure token is correctly passed here
                                     }
                                 });
+
                                 
                                 console.log("Blog deleted successfully",handleonDeleteSpecificBlog)
 

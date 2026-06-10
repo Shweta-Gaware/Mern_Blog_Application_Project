@@ -141,6 +141,7 @@ const ProfileStorage = ({children}) => {
           theme: "colored",
         });
   
+        return res.data;
   
         }catch(error){
   

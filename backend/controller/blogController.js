@@ -110,7 +110,7 @@ exports.blogCreation = async(req, res) =>{
 
              await blog.save()
 
-          res.status(200).json({message:"Comment sent successfully", comment})
+          res.status(200).json({message:"Comment sent successfully", newComment})
         
         }catch(error){
 

@@ -183,23 +183,12 @@ exports.userLogout = (req, res) =>{
         const userId = req.user.id; // 
         console.log("userId", userId)
 
-        const blog = await Blog.find({ author: userId });  // Find blogs by the logged-in user
+        await Blog.deleteMany({ author: userId });
+    await User.deleteOne({ _id: userId });
 
-        console.log("length of blog", blog.length); 
-        
-        if(blog.length === 0){
-            return res.status(400).json({message:"No blogs created yet"})
-        }
-      
-       const deletedBlogs = await Blog.deleteMany({ author: userId });
-       console.log("deletedBlogs", deletedBlogs)
-
-        const userDeleted = await User.deleteOne({ _id:userId })
-
-        console.log("userDeleted", userDeleted)
-
-        res.status(200).json("User and theire blogs are deleted successfully")
-
+    res.clearCookie("token"); // IMPORTANT
+    return res.status(200).json({ message: "Account deleted successfully" });
+    
     }catch(error){
         res.status(400).json({message:error.message})
     }
@@ -210,8 +199,8 @@ exports.userLogout = (req, res) =>{
 const transporter = nodemailer.createTransport({
     service:"gmail",
     auth:{
-        user:"gawareshweta71@gmail.com",
-        pass: "nfdg kzcg tahw ovmf"
+        user:"i.am.shweta.gaware@gmail.com",
+        pass: "padu orzm mjrv bkzv"
     }
 })
 
@@ -233,6 +222,7 @@ exports.sendOTP = async(req, res)=>{
     if(!user) return res.status(400).json("User not found")
 
         const otp  = generateOTP()   //randomely generated otp stored in the otp variable
+        console.log("Generated OTP:", otp);
 
         otpStore[email] = otp;   //otp storred randomely in the email
 
@@ -246,14 +236,11 @@ exports.sendOTP = async(req, res)=>{
 
       })
 
-      res.status(200).json({message: " OTP sent successfullly!"})
+      res.status(200).json({message: " OTP sent successfullly!", otp})
    }catch(error){
+         console.log("SEND OTP ERROR:", error);
 
-    res.status(500).json({message:"Error while sending OTP", error})
-
-   }
-
-
+         res.status(500).json({message: "Error while sending OTP", error: error.message })}
 }
 
 exports.verifyOTP = async(req, res) =>{
